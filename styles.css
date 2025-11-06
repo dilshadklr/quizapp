@@ -1,0 +1,160 @@
+/* === Base Styles === */
+body {
+  background: linear-gradient(135deg, #4b2e05, #a07837);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fffbea;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* === Quiz Box === */
+#quiz-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 215, 0, 0.2);
+  animation: fadeIn 1s ease;
+  transition: all 0.4s ease;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+}
+#quiz-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+/* === Title === */
+h1 {
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(255, 215, 0, 0.6);
+  color: #ffd700;
+  animation: slideInDown 1s ease;
+}
+
+/* === Question === */
+#question {
+  animation: fadeInUp 0.8s ease;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fffbea;
+}
+
+/* === Question Number === */
+#question-number {
+  color: #ffe8a1;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 10px;
+  animation: fadeIn 0.6s ease;
+}
+
+/* === Option Buttons === */
+.option-btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #d4af37;
+  color: #fffbea;
+}
+.option-btn:hover {
+  background: linear-gradient(135deg, #d4af37, #b8860b);
+  border-color: #ffd700;
+  color: #3a2400;
+  transform: scale(1.03);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+.option-btn.correct {
+  background: linear-gradient(135deg, #00ff1e, #0e9f01) !important;
+  color: #3a2400;
+  animation: pulseGold 0.6s ease;
+  border-color: #fff59b;
+}
+.option-btn.incorrect {
+  background-color: #8b0000 !important;
+  border-color: #ff5555;
+  color: #fff;
+  animation: shake 0.6s ease;
+}
+
+/* === Message === */
+#message {
+  font-size: 1.2rem;
+  font-weight: 600;
+  min-height: 30px;
+  text-align: center;
+  color: #ffd700;
+  animation: fadeIn 0.8s ease;
+}
+
+/* === Restart Buttons === */
+#restart-btn,
+#restart-btn-final {
+  width: 100%;
+  font-size: 1rem;
+  border-radius: 12px;
+  padding: 10px 0;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #5c3a00, #8b6914);
+  border: 2px solid #ffd700;
+  color: #fffbea;
+}
+#restart-btn:hover,
+#restart-btn-final:hover {
+  background: linear-gradient(135deg, #d4af37, #a67c00);
+  color: #3a2400;
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* === Final Result Box === */
+#result-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 215, 0, 0.3);
+  animation: fadeIn 1s ease;
+  text-align: center;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+}
+#final-score {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGold {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px #ffd700; }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
